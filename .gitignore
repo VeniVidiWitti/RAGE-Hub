@@ -1,0 +1,7 @@
+# Eigene Einträge, Kennsatz und geladene Spieldaten bleiben auf dem PC
+daten/
+platform-tools/
+*.geheim
+*.neu
+*.unlesbar
+Logbuch-Tabellen/

@@ -1,0 +1,37 @@
+/* Farben. Alle Designs benutzen nur diese Namen, nie feste Farbwerte. */
+:root, :root[data-farbe=orange] { --grund: #000; --akzent: #ff8000; --a-rgb: 255 128 0; --hell: #ffb866; --dunkel: #a85400; --tief: #4a2600; --auf: #140a00; --text: #fff1e0; --leise: #a89888; --flaeche: #14100c; --linie: #3a2a1c; --gefahr: #ff3347; --auf-gefahr: #000; --vorsicht: #ffe14d; --gut: #7fd6a4; }
+:root[data-farbe=blau] { --akzent: #1fa8ff; --a-rgb: 31 168 255; --hell: #a3e1ff; --dunkel: #0b66ad; --tief: #062f4f; --auf: #000d18; --text: #eaf6ff; --leise: #8fa6b8; --flaeche: #0a1118; --linie: #1c3144; }
+:root[data-farbe=rot] { --akzent: #ff2b3d; --a-rgb: 255 43 61; --hell: #ff9fa6; --dunkel: #a81520; --tief: #4a090f; --auf: #160002; --text: #fff0ee; --leise: #b39b9a; --flaeche: #150b0c; --linie: #402022; --gefahr: #fff; /* Rot ist hier die Schmuckfarbe, Gefahr ist deshalb eine weiße Fläche */ }
+:root[data-farbe=gruen] { --akzent: #1fdd7a; --a-rgb: 31 221 122; --hell: #a4ffd0; --dunkel: #0c8a4a; --tief: #063f24; --auf: #00140a; --text: #eefff5; --leise: #93ab9d; --flaeche: #09120d; --linie: #1b3628; --gut: #a4ffd0; }
+:root { --besser: #3ee08a; --schlechter: #ff5a68; /* in jedem Design gleich */ --kupfer: var(--akzent); --kupfer2: var(--dunkel); --knapp: var(--gefahr); --schrift: "Bahnschrift", "Roboto Condensed", "sans-serif-condensed", "Roboto", sans-serif; }
+.aussehen { flex-wrap: wrap; margin-bottom: 10px; } .aussehen button { flex: 1 1 150px; min-height: 64px; }
+.aussehen [data-farbe]::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 10px; border-radius: 50%; vertical-align: -3px; background: var(--probe); box-shadow: 0 0 0 2px #000; } .aussehen [data-farbe][aria-pressed=true]::before { box-shadow: 0 0 0 3px var(--auf), 0 0 0 5px var(--text); }
+.aussehen [data-farbe=orange] { --probe: #ff8000; } .aussehen [data-farbe=blau] { --probe: #1fa8ff; } .aussehen [data-farbe=rot] { --probe: #ff2b3d; } .aussehen [data-farbe=gruen] { --probe: #1fdd7a; }
+
+/* Gerüst für alle vier Designs, gezeichnet für 1280 x 800 */
+#haupt, #kopf-ort { display: none; }
+.mit-design, .mit-design body { background: #000; } html.mit-design { overflow-x: hidden; }
+.mit-design body { position: relative; width: 1280px; height: 800px; zoom: var(--zoom, 1); margin: 0 0 0 var(--rand-links, 0); font-family: var(--schrift); overflow: hidden; overflow: clip; }
+.mit-design #haupt { display: flex; } .mit-design #kopf-ort { display: block; } .mit-design #nav-sc { display: none; }
+.mit-design body:has(#sc[hidden]) #haupt { display: none; }
+.mit-design #reiter { display: flex; } .mit-design #reiter button:not(.in-gruppe), .mit-design #reiter.einer { display: none; }
+.mit-design .mit-buehne #cockpit > header, .mit-design .mit-buehne #flug, .mit-design .mit-buehne #tasten, .mit-design .mit-buehne #vital, .mit-design .mit-buehne #quantum, .mit-design .mit-buehne #ohne-schiff { display: none !important; }
+.mit-design #sc { scrollbar-width: none; } .mit-design #sc::-webkit-scrollbar { display: none; }
+#buehne { position: relative; }
+main { outline: 0; }
+
+/* Größe 50 bis 150 %: Seiteninhalte brechen neu um, die Bühnen werden als Ganzes größer oder kleiner. Menü und Kopfzeile bleiben, wie sie sind */
+[data-groesse] #sc > :not(#reiter):not(#buehne), [data-groesse] #start > * { zoom: var(--gr); }
+[data-groesse=klein] #sc > :not(#reiter):not(#buehne) { max-width: none !important; }
+.fest-gross { zoom: calc(1 / var(--gr, 1)); }
+.groesse { display: flex; align-items: center; gap: 12px; } .groesse button { flex: none; min-width: 64px; min-height: 60px; font-size: 24px; } .groesse button:last-child { font-size: 18px; } .groesse input { flex: 1; min-width: 0; height: 60px; accent-color: var(--akzent); } .groesse output { flex: none; width: 84px; text-align: right; font-size: 26px; font-weight: 600; }
+.mit-design[data-design=visier] { --bb: 1280px; --bh: 640px; } .mit-design[data-design=legendaer] { --bb: 1140px; --bh: 646px; } .mit-design[data-design=reaktor] { --bb: 1280px; --bh: 800px; } .mit-design[data-design=werft] { --bb: 1280px; --bh: 588px; }
+.mit-design[data-groesse] #sc > #buehne { zoom: var(--gr); width: var(--bb) !important; max-width: none; margin-left: auto !important; margin-right: auto !important; }
+.mit-design[data-groesse=klein] #sc > #buehne { margin-top: calc(var(--bh) * (1 / var(--gr) - 1) / 2) !important; margin-bottom: calc(var(--bh) * (1 / var(--gr) - 1) / 2) !important; }
+.mit-design[data-groesse=gross] .mit-buehne #sc { overflow: auto !important; } .mit-design[data-groesse=gross] .mit-buehne #sc > #buehne { margin-left: 0 !important; margin-right: 0 !important; }
+.mit-design[data-groesse=gross]:is([data-design=legendaer], [data-design=werft]) .mit-buehne #reiter { position: sticky; left: 0; top: 0; z-index: 8; background: #000; }
+/* Reaktor: vergrößert liegt die Bühne zwischen Kopfzeile und Menü statt dahinter */
+.mit-design[data-design=reaktor][data-groesse=gross] .mit-buehne #sc { height: 562px !important; margin: 84px 0 0 !important; padding: 0 0 24px !important; }
+/* Vergrößert ist weniger Platz: Flugfeld zweispaltig, Kompass so groß, dass Zahl und Werte daneben passen */
+[data-groesse=gross] #flug { grid-template-columns: 220px 1fr; }
+[data-groesse=gross] .rose svg { flex: 0 1 calc(520px / var(--gr)) !important; max-height: calc(500px / var(--gr)) !important; } :root[data-groesse=gross] #n-grad { font-size: calc(92px / var(--gr)) !important; white-space: normal; } :root[data-groesse=gross] #n-himmel { overflow-wrap: anywhere; }

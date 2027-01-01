@@ -1,0 +1,196 @@
+/* Visier: feine Linien, viel Schwarz, leuchtende Ziffern. Gewölbt sind nur Cockpit und Person, Listen bleiben gerade. */
+:root[data-design=visier] { --neben: var(--leise); --taste: linear-gradient(rgb(var(--a-rgb) / .16), rgb(var(--a-rgb) / .05)); --schein: 0 0 22px rgb(var(--a-rgb) / .5); }
+@supports (color: color-mix(in srgb, red, blue)) { :root[data-design=visier] { --neben: color-mix(in srgb, var(--leise), var(--text) 45%); } }
+:root[data-design=visier] body { font-size: 18px; line-height: 1.4; }
+:root[data-design=visier] .leise { color: var(--neben); font-size: 17px; }
+:root[data-design=visier] .gefahrfeld { --loch: var(--gefahr); background: var(--gefahr); color: var(--auf-gefahr); border-radius: 12px; font-weight: 600; animation: v-zweimal .55s ease-in-out 2; }
+:root[data-design=visier] #buehne .gefahrfeld { color: var(--auf-gefahr); }
+:root[data-design=visier] .gefahrfeld :is(p, i, b, span, div) { color: var(--auf-gefahr) !important; text-shadow: none !important; font-weight: 600 !important; }
+:root[data-design=visier] .gelb :is(p, b, i) { color: var(--vorsicht) !important; }
+@keyframes v-zweimal { 50% { opacity: .3; } }
+:root[data-design=visier] #haupt svg > g:not(.s-visier), :root:not([data-design=visier]) :is(.s-visier, .v-knapp) { display: none; }
+:root[data-design=visier] .v-warn { flex: none; }
+
+/* Kopfzeile */
+:root[data-design=visier] nav { flex: none; height: 76px; min-height: 0; padding: 0 22px; gap: 10px; }
+:root[data-design=visier] nav .logo { flex: none; width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle, var(--akzent) 0 22%, transparent 24% 52%, var(--akzent) 54% 60%, transparent 62%); box-shadow: inset 0 0 0 2px var(--dunkel); }
+:root[data-design=visier] #kopf-ort { width: 172px; margin-left: 6px; font-size: 18px; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+:root[data-design=visier] #ziel-ende { margin-left: auto; min-height: 64px; padding: 0 14px; border: 2px solid var(--akzent); border-radius: 16px; background: var(--taste); color: var(--text); font-size: 18px; }
+:root[data-design=visier] #sperre { width: 142px; min-height: 64px; padding: 4px 10px; border: 1.5px solid var(--linie); border-radius: 16px; background: var(--taste); color: var(--text); font-size: 18px; line-height: 1.15; }
+:root[data-design=visier] #ziel-ende:not([hidden]) ~ #sperre { margin-left: 0; }
+:root[data-design=visier] #sperre[aria-pressed=true] { background: var(--text); border-color: var(--text); color: #000; font-size: 17px; }
+:root[data-design=visier] #verbindung { width: 112px; padding-left: 18px; position: relative; color: var(--neben); font-size: 17px; line-height: 1.15; }
+:root[data-design=visier] #verbindung::before { position: absolute; left: 0; top: 5px; margin: 0; }
+:root[data-design=visier] #test { position: absolute; right: 22px; top: 53px; padding: 0 8px; font-size: 14px; line-height: 19px; }
+:root[data-design=visier] .im-fenster nav { padding-right: 84px; } :root[data-design=visier] .im-fenster #kopf-ort { width: 96px; font-size: 16px; }
+:root[data-design=visier] .im-fenster #reiter { left: 184px; }
+
+/* Unterpunkte: überall an derselben Stelle in der Kopfzeile */
+:root[data-design=visier] #reiter { position: absolute; z-index: 4; left: 262px; top: 10px; width: 590px; max-width: none; margin: 0; gap: 6px; flex-wrap: nowrap; justify-content: center; }
+:root[data-design=visier] #reiter button { flex: 0 1 124px; min-width: 0; min-height: 56px; padding: 0 4px; border-radius: 0; border-bottom: 2px solid var(--linie); background: none; color: var(--neben); font-size: 18px; box-shadow: none; }
+:root[data-design=visier] #reiter button[aria-selected=true] { border-bottom: 4px solid var(--akzent); background: linear-gradient(transparent 20%, rgb(var(--a-rgb) / .26)); color: var(--text); }
+
+/* Hauptpunkte unten */
+:root[data-design=visier] #haupt { order: 3; flex: none; position: relative; z-index: 4; height: 84px; justify-content: center; gap: 7px; background: #000; }
+:root[data-design=visier] #haupt::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: var(--linie); }
+:root[data-design=visier] #haupt button { position: relative; flex: 0 0 174px; height: 80px; margin-top: 2px; display: grid; grid-template-columns: 34px auto; align-content: center; justify-content: center; align-items: center; column-gap: 10px; border-radius: 0; background: none; color: var(--text); font-size: 23px; line-height: 26px; text-align: left; }
+:root[data-design=visier] #haupt svg { width: 32px; height: 32px; color: var(--neben); grid-row: 1; }
+:root[data-design=visier] #haupt button > span { grid-row: 1; }
+:root[data-design=visier] #haupt [aria-current=true] { color: var(--akzent); background: linear-gradient(rgb(var(--a-rgb) / .3), transparent 82%); }
+:root[data-design=visier] #haupt [aria-current=true] svg { color: var(--akzent); }
+:root[data-design=visier] #haupt [aria-current=true]::before { content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 5px; border-radius: 3px; background: var(--akzent); }
+:root[data-design=visier] .v-knapp { display: none; }
+:root[data-design=visier] .mit-buehne #haupt :not([aria-current=true]) > .v-knapp:not(:empty) { grid-column: 2; display: flex; align-items: center; gap: 5px; color: var(--vorsicht); font-size: 16px; line-height: 18px; white-space: nowrap; }
+:root[data-design=visier] #haupt .v-knapp svg { width: 17px; height: 16px; color: var(--vorsicht); }
+:root[data-design=visier] .mit-buehne #haupt { background: none; }
+:root[data-design=visier] .mit-buehne #haupt::before { top: -34px; height: 118px; background: radial-gradient(circle at 640px -4566px, transparent 4600px, var(--linie) 4600.5px, var(--linie) 4602px, #000 4602.5px); pointer-events: none; }
+:root[data-design=visier] .mit-buehne #haupt-cockpit { transform: translateY(-32px) rotate(6.8deg); }
+:root[data-design=visier] .mit-buehne #haupt-navigation { transform: translateY(-14px) rotate(4.5deg); }
+:root[data-design=visier] .mit-buehne #haupt-person { transform: translateY(-4px) rotate(2.3deg); }
+:root[data-design=visier] .mit-buehne #haupt-arbeit { transform: translateY(0px) rotate(0deg); }
+:root[data-design=visier] .mit-buehne #haupt-handel { transform: translateY(-4px) rotate(-2.3deg); }
+:root[data-design=visier] .mit-buehne #haupt-hangar { transform: translateY(-14px) rotate(-4.5deg); }
+:root[data-design=visier] .mit-buehne #haupt-mehr { transform: translateY(-32px) rotate(-6.8deg); }
+
+/* Bühne */
+:root[data-design=visier] main { min-height: 0; padding: 14px 28px 26px; }
+:root[data-design=visier] .mit-buehne #sc { padding: 0 0 50px; overflow-x: hidden; }
+:root[data-design=visier] .mit-buehne #sc > :not(#buehne, #reiter) { margin-left: 28px; margin-right: 28px; }
+:root[data-design=visier] #buehne { width: 1280px; max-width: none; height: 640px; margin: 0; overflow: hidden; }
+:root[data-design=visier] #buehne :is(p, div, svg, canvas) { margin: 0; }
+:root[data-design=visier] #buehne :is(i, u, s) { font-style: normal; text-decoration: none; }
+:root[data-design=visier] #buehne.still { opacity: .45; }
+:root[data-design=visier] .v-licht { font-weight: 300; line-height: .86; letter-spacing: -.02em; text-shadow: var(--schein); } :root[data-design=visier] .v-licht b { font-weight: inherit; }
+:root[data-design=visier] #buehne p { color: var(--neben); }
+:root[data-design=visier] .v-mehr { position: absolute; left: 618px; top: 626px; width: 44px; height: 12px; fill: none; stroke: var(--neben); stroke-width: 2.5; stroke-linecap: round; }
+:root[data-design=visier] #buehne .v-alarm { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 9px 22px; font-size: 27px; line-height: 34px; white-space: nowrap; color: var(--auf-gefahr); }
+:root[data-design=visier] .v-alarm svg { width: 32px; height: 30px; }
+
+:root[data-design=visier] .b-cockpit .v-alarm { top: 4px; }
+:root[data-design=visier] .v-band { position: absolute; left: 0; top: 0; width: 1280px; height: 90px; overflow: hidden; pointer-events: none; }
+:root[data-design=visier] .v-band svg { transform-origin: 640px 2544px; will-change: transform; overflow: visible; }
+:root[data-design=visier] .v-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000 22%, transparent 31%, transparent 44.2%, #000 45.4%, #000 54.6%, transparent 55.8%, transparent 69%, #000 78%); }
+:root[data-design=visier] #buehne .v-kurs > p { position: absolute; left: 520px; top: 12px; width: 240px; text-align: center; font-size: 58px; color: var(--text); }
+:root[data-design=visier] .v-kurs .v-licht i { position: absolute; left: 50%; top: 49px; margin-left: -30px; width: 60px; font-size: 18px; line-height: 22px; letter-spacing: 0; font-weight: 400; text-shadow: none; color: var(--neben); }
+:root[data-design=visier] .v-seite { position: absolute; top: 84px; width: 360px; height: 436px; }
+:root[data-design=visier] .v-links { left: 14px; transform: perspective(900px) rotateY(12deg); transform-origin: 0 50%; }
+:root[data-design=visier] .v-rechts { right: 14px; transform: perspective(900px) rotateY(-12deg); transform-origin: 100% 50%; text-align: right; }
+:root[data-design=visier] .v-seite > svg { position: absolute; inset: 0; }
+:root[data-design=visier] .v-wert { position: absolute; white-space: nowrap; } :root[data-design=visier] .v-wert p { font-size: 19px; line-height: 1.2; }
+:root[data-design=visier] .v-licht i { margin-left: .2em; font-size: 24px; font-weight: 400; letter-spacing: 0; text-shadow: none; color: var(--neben); }
+:root[data-design=visier] .v-wert.t { left: 112px; top: 0; height: 126px; display: flex; flex-direction: column; justify-content: flex-end; } :root[data-design=visier] .v-wert.t p { margin-top: 3px; }
+:root[data-design=visier] .v-wert.h { left: 112px; bottom: 151px; } :root[data-design=visier] .v-wert.h .v-null { display: block; height: 24px; font-size: 19px; line-height: 24px; color: var(--text); } :root[data-design=visier] .v-wert.h p { margin-top: 5px; }
+:root[data-design=visier] .v-wert.s { left: 112px; top: 306px; font-size: 48px; } :root[data-design=visier] .v-wert.g { left: 262px; top: 306px; font-size: 48px; } :root[data-design=visier] .v-wert:is(.s, .g) p { margin-top: 6px; }
+:root[data-design=visier] .v-wert.n { right: 74px; top: -2px; max-width: 290px; } :root[data-design=visier] .v-wert.n strong { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 24px; line-height: 30px; font-weight: 500; }
+:root[data-design=visier] .v-wert.k { right: 70px; font-size: 54px; } :root[data-design=visier] .v-wert.k p { margin-top: 3px; } :root[data-design=visier] .v-wert.k .v-warn { display: none; width: 32px; height: 30px; margin-right: 10px; }
+:root[data-design=visier] .v-wert.k.gefahrfeld { right: 56px; margin-top: -7px; padding: 8px 14px 4px 16px; } :root[data-design=visier] .v-wert.k:is(.gefahrfeld, .gelb) .v-warn { display: inline-block; vertical-align: 2px; color: inherit; } :root[data-design=visier] #buehne .v-wert.gelb .v-warn { color: var(--vorsicht); }
+:root[data-design=visier] .v-rechts path { fill: none; stroke-width: 8; stroke-linecap: round; } :root[data-design=visier] .v-rechts .spur { stroke: var(--linie); } :root[data-design=visier] .v-rechts .voll { stroke: var(--akzent); } :root[data-design=visier] .v-rechts .rot { stroke: var(--gefahr); } :root[data-design=visier] .v-rechts .gelb { stroke: var(--vorsicht); } :root[data-design=visier] .v-rechts .marke { stroke: var(--text); stroke-width: 3; }
+:root[data-design=visier] .v-rechts .v-warn path + path { stroke-width: 3.5; } :root[data-design=visier] .v-rechts .v-warn path:first-child { fill: currentColor; stroke: none; }
+
+/* Schiff in der Mitte */
+:root[data-design=visier] .v-schiff { position: absolute; left: 370px; top: 98px; width: 540px; height: 440px; transform-origin: 50% 100%; }
+:root[data-design=visier] .v-schiff > svg { width: 100%; height: auto; overflow: visible; will-change: transform; animation: v-schweben 7s ease-in-out infinite alternate; }
+@keyframes v-schweben { from { transform: translateY(-2px); } to { transform: translateY(4px); } }
+:root[data-design=visier] .v-schild { position: absolute; display: flex; align-items: baseline; gap: 5px; white-space: nowrap; line-height: 1; } :root[data-design=visier] .v-schild .v-licht { font-size: 44px; color: var(--text); } :root[data-design=visier] .v-schild i { font-size: 22px; } :root[data-design=visier] .v-schild span { font-size: 19px; } :root[data-design=visier] .v-schild .v-warn { display: none; align-self: center; width: 32px; height: 30px; }
+:root[data-design=visier] .v-schild:is(.vorn, .hinten) { left: 50%; transform: translateX(-50%); } :root[data-design=visier] .v-schild:is(.vorn, .hinten) span { margin-right: 5px; } :root[data-design=visier] .v-schild.vorn { top: 5px; } :root[data-design=visier] .v-schild.hinten { top: 374px; }
+:root[data-design=visier] .v-schild:is(.links, .rechts) { flex-wrap: wrap; justify-content: center; width: 104px; top: 140px; } :root[data-design=visier] .v-schild:is(.links, .rechts) span { order: 3; flex: 0 0 100%; text-align: center; }
+:root[data-design=visier] .v-schild.links { left: 52px; } :root[data-design=visier] .v-schild.rechts { right: 52px; }
+:root[data-design=visier] .v-schild.gefahrfeld { padding: 8px 18px 5px; } :root[data-design=visier] .v-schild.gefahrfeld .v-warn { display: block; margin-right: 5px; } :root[data-design=visier] .v-schild:is(.vorn, .hinten).gefahrfeld { margin-top: -6px; } :root[data-design=visier] .v-schild:is(.links, .rechts).gefahrfeld { width: 128px; margin: -10px -12px; padding: 8px 6px 7px; } :root[data-design=visier] .v-schild:is(.links, .rechts).gefahrfeld .v-warn { width: 24px; height: 23px; margin: 0; }
+:root[data-design=visier] .v-ohne { position: absolute; left: 0; right: 0; top: 10px; text-align: center; font-size: 19px; }
+
+/* Bei Gefahr tritt die Schmuckfarbe zurück */
+:root[data-design=visier] .gefahr #buehne { --schein: none; }
+:root[data-design=visier] .gefahr :is(.v-tasten, .v-kurs, .v-rechts .voll, .v-links > svg, .rumpf, .v-koerper) { --akzent: var(--dunkel); --hell: var(--dunkel); }
+:root[data-design=visier] .gefahr .boegen [stroke="var(--akzent)"] { stroke: var(--dunkel); } :root[data-design=visier] .gefahr .boegen [fill="var(--akzent)"] { fill: var(--dunkel); }
+:root[data-design=visier] .gefahr .rumpf { opacity: .75; }
+
+/* Mit Ziel gehört die Mitte der Zielführung */
+:root[data-design=visier] .b-cockpit:is(.blick, .streifen) .v-kurs { display: none; }
+:root[data-design=visier] .v-ziel { position: absolute; left: 350px; top: 0; width: 580px; } :root[data-design=visier] .v-ziel:empty { display: none; }
+:root[data-design=visier] .v-ziel #live { margin: 0; padding: 0; border: 0; background: none; overflow: visible; }
+:root[data-design=visier] .v-ziel #live #live-blick svg { width: 420px; height: 420px; max-height: none; margin: 4px auto 0; }
+:root[data-design=visier] .v-ziel #live-text { position: absolute; left: -32px; right: -32px; top: 432px; height: 78px; display: flex; align-items: center; justify-content: center; margin: 0; font-size: 28px; line-height: 1.25; font-weight: 500; color: var(--text); }
+:root[data-design=visier] .v-ziel #live.bremsen #live-text { left: 40px; right: 40px; background: var(--gefahr); color: var(--auf-gefahr); border-radius: 12px; font-size: 32px; font-weight: 700; }
+:root[data-design=visier] .blick .rand { fill: rgb(var(--a-rgb) / .07); stroke: var(--akzent); stroke-width: 2.5; } :root[data-design=visier] .blick :is(.ring, .kreuz) { stroke: var(--dunkel); stroke-width: 1.5; } :root[data-design=visier] .bremsen .blick .rand { stroke: var(--gefahr); stroke-width: 9; }
+:root[data-design=visier] .b-cockpit.blick .v-schiff { left: 848px; top: 92px; width: 206px; height: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 6px; align-content: start; }
+:root[data-design=visier] .b-cockpit.blick .v-schiff > svg { grid-column: 1 / -1; animation: none; }
+:root[data-design=visier] .b-cockpit.blick .v-schild { position: static; transform: none; margin: 0; padding: 3px 4px; width: auto; flex-flow: column; align-items: center; gap: 1px; } :root[data-design=visier] .b-cockpit.blick .v-schild .v-licht { font-size: 34px; } :root[data-design=visier] .b-cockpit.blick .v-schild :is(i, .v-warn) { display: none; } :root[data-design=visier] .b-cockpit.blick .v-schild span { order: 3; flex: none; margin: 0; font-size: 17px; white-space: normal; text-align: center; }
+:root[data-design=visier] .b-cockpit.blick .v-ohne { position: static; grid-column: 1 / -1; }
+:root[data-design=visier] .b-cockpit.streifen .v-ziel { left: 190px; width: 900px; } :root[data-design=visier] .b-cockpit.streifen .v-ziel #live-text { left: 160px; right: 160px; top: 76px; height: 72px; }
+:root[data-design=visier] .b-cockpit.streifen .v-schiff { transform: scale(.84); } :root[data-design=visier] .b-cockpit.streifen .v-schild span { font-size: 22px; } :root[data-design=visier] .b-cockpit.streifen .v-schild .v-licht { font-size: 50px; }
+:root[data-design=visier] .v-ziel #live .klein { font-size: 23px; fill: var(--neben); }
+:root[data-design=visier] .b-cockpit:is(.blick, .streifen) .v-alarm { top: 6px; }
+
+/* Quantumflug */
+:root[data-design=visier] .b-cockpit.sprung .v-kurs { display: none; }
+:root[data-design=visier] .b-cockpit.sprung:not(.blick, .streifen) .v-schiff { left: 848px; top: 92px; width: 206px; height: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 6px; align-content: start; }
+:root[data-design=visier] .b-cockpit.sprung .v-schiff > svg { grid-column: 1 / -1; animation: none; }
+:root[data-design=visier] .b-cockpit.sprung:not(.streifen) .v-schild { position: static; transform: none; margin: 0; padding: 3px 4px; width: auto; flex-flow: column; align-items: center; gap: 1px; } :root[data-design=visier] .b-cockpit.sprung:not(.streifen) .v-schild .v-licht { font-size: 34px; } :root[data-design=visier] .b-cockpit.sprung:not(.streifen) .v-schild :is(i, .v-warn) { display: none; } :root[data-design=visier] .b-cockpit.sprung:not(.streifen) .v-schild span { order: 3; flex: none; margin: 0; font-size: 17px; white-space: normal; text-align: center; }
+:root[data-design=visier] .v-sprung { position: absolute; left: 338px; top: 40px; width: 504px; height: 460px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; text-align: center; }
+:root[data-design=visier] .v-sprung svg { position: absolute; left: 0; top: 59px; width: 504px; height: 342px; stroke: var(--akzent); stroke-width: 2.5; stroke-linecap: round; opacity: .55; overflow: hidden; }
+:root[data-design=visier] #buehne .v-sprung p { position: relative; max-width: 420px; } :root[data-design=visier] #buehne .v-sprung .art { color: var(--akzent); font-size: 25px; } :root[data-design=visier] #buehne .v-sprung .wohin { color: var(--text); font-size: 38px; line-height: 1.1; } :root[data-design=visier] #buehne .v-sprung .weit { color: var(--text); font-size: 62px; margin-top: 8px; white-space: nowrap; } :root[data-design=visier] #buehne .v-sprung .zeit { color: var(--text); font-size: 34px; }
+/* Ziel und Quantumflug zugleich: der Sprung steht als Zeile darüber */
+:root[data-design=visier] .sprung:is(.blick, .streifen) .v-sprung { left: 210px; top: 6px; width: 860px; height: 42px; flex-direction: row; gap: 18px; } :root[data-design=visier] .sprung:is(.blick, .streifen) .v-sprung svg { display: none; }
+:root[data-design=visier] #buehne.sprung:is(.blick, .streifen) .v-sprung p { font-size: 26px; line-height: 1.2; margin: 0; white-space: nowrap; max-width: 380px; overflow: hidden; text-overflow: ellipsis; font-weight: 400; letter-spacing: 0; }
+:root[data-design=visier] .sprung.blick .v-ziel { top: 48px; } :root[data-design=visier] .sprung.blick .v-ziel #live #live-blick svg { width: 372px; height: 372px; } :root[data-design=visier] .sprung.blick .v-ziel #live-text { top: 384px; }
+:root[data-design=visier] .sprung.streifen .v-ziel { top: 50px; } :root[data-design=visier] .sprung.streifen .v-schiff { transform: scale(.74); }
+
+/* Tasten im Cockpit */
+:root[data-design=visier] .v-taste { position: absolute; height: 80px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; overflow: hidden; border: 1.5px solid var(--linie); border-radius: 16px; background: var(--taste); color: var(--text); touch-action: manipulation; }
+:root[data-design=visier] .v-taste span { display: flex; align-items: center; gap: 5px; font-size: 19px; line-height: 25px; white-space: nowrap; } :root[data-design=visier] .v-taste b { font-weight: 500; } :root[data-design=visier] .v-taste small { font-size: 17px; line-height: 20px; color: var(--neben); }
+:root[data-design=visier] .v-taste svg { flex: none; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-design=visier] .v-taste.an { border-color: var(--akzent); color: var(--akzent); } :root[data-design=visier] .v-taste.an small { color: var(--text); } :root[data-design=visier] .v-taste.an::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 0; height: 5px; border-radius: 4px 4px 0 0; background: var(--akzent); }
+:root[data-design=visier] .gefahr .v-taste.an { color: var(--neben); }
+:root[data-design=visier] .v-taste:disabled { cursor: default; opacity: .6; } :root[data-design=visier] .v-taste.fehlt { border-style: dashed; background: none; opacity: 1; color: var(--leise); } :root[data-design=visier] .v-taste.fehlt svg { display: none; } :root[data-design=visier] .v-taste.fehlt span { font-size: 18px; }
+:root[data-design=visier] .gesperrt .v-tasten { opacity: .35; }
+:root[data-design=visier] .v-taste:is(.gesendet, :active:not(:disabled)), :root[data-design=visier] .v-taste:is(.gesendet, :active:not(:disabled)) small { background: var(--akzent); color: var(--auf); }
+
+/* Person */
+:root[data-design=visier] #buehne .v-koerper { position: absolute; inset: 0; opacity: .68; } :root[data-design=visier] .v-koerper ellipse { fill: #000; stroke-width: 1.3; } :root[data-design=visier] .v-koerper .an { stroke: var(--akzent); } :root[data-design=visier] .v-koerper .rot { stroke: var(--gefahr); } :root[data-design=visier] .v-koerper .aus { stroke: var(--linie); }
+:root[data-design=visier] .v-ekg { position: absolute; left: 0; top: 30px; }
+:root[data-design=visier] .v-herzlicht { position: absolute; left: 550px; top: 88px; width: 180px; height: 180px; will-change: transform, opacity; background: radial-gradient(closest-side, rgb(var(--a-rgb) / .75), rgb(var(--a-rgb) / .22) 45%, transparent); }
+:root[data-design=visier] .v-herz { position: absolute; left: 619px; top: 157px; width: 42px; height: 40px; will-change: transform; fill: var(--akzent); stroke: #000; stroke-width: 2; } :root[data-design=visier] .ohne-puls .v-herz { fill: var(--leise); }
+:root[data-design=visier] .v-wer { position: absolute; left: 62px; top: 6px; max-width: 460px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 19px; }
+:root[data-design=visier] .v-puls { position: absolute; left: 62px; top: 262px; } :root[data-design=visier] .v-puls .v-licht { font-size: 206px; height: 164px; margin-left: -8px; text-shadow: 0 0 44px rgb(var(--a-rgb) / .55); }
+:root[data-design=visier] .v-puls p, :root[data-design=visier] #buehne .v-gesund p { font-size: 23px; line-height: 28px; } :root[data-design=visier] .v-puls p b { color: var(--text); font-weight: 500; }
+:root[data-design=visier] .v-gesund { position: absolute; right: 62px; top: 262px; text-align: right; } :root[data-design=visier] .v-gesund .v-licht { font-size: 160px; height: 136px; white-space: nowrap; } :root[data-design=visier] .v-gesund i { font-size: 52px; } :root[data-design=visier] #buehne .v-gesund p { color: var(--text); font-weight: 500; }
+:root[data-design=visier] .v-gesund .v-warn { display: none; width: 84px; height: 79px; margin-right: 18px; } :root[data-design=visier] .v-gesund.gefahrfeld { right: 40px; top: 250px; padding: 14px 24px 10px; } :root[data-design=visier] .v-gesund.gefahrfeld .v-warn { display: inline-block; } :root[data-design=visier] #buehne .v-gesund.gefahrfeld p { color: var(--auf-gefahr); }
+:root[data-design=visier] .b-person .v-alarm { top: 330px; }
+:root[data-design=visier] .v-feld { position: absolute; height: 92px; white-space: nowrap; } :root[data-design=visier] .v-feld b { font-size: 43px; line-height: 43px; font-weight: 300; letter-spacing: -.01em; } :root[data-design=visier] .v-feld i { margin-left: 5px; font-size: 22px; color: var(--neben); } :root[data-design=visier] #buehne .v-feld p { font-size: 18px; line-height: 22px; } :root[data-design=visier] .v-feld > div { height: 45px; }
+:root[data-design=visier] .v-feld:nth-child(n + 4) p { margin-top: 14px; } :root[data-design=visier] .v-feld .v-warn { display: none; width: 24px; height: 23px; margin-right: 7px; } :root[data-design=visier] .v-feld:is(.gelb, .gefahrfeld) .v-warn { display: inline-block; } :root[data-design=visier] #buehne .v-feld.gelb :is(p, i, b, .v-warn) { color: var(--vorsicht); }
+:root[data-design=visier] #buehne .v-feld u { display: block; position: relative; height: 4px; margin: 6px 0; border-radius: 2px; background: var(--linie); } :root[data-design=visier] .v-feld s { position: absolute; left: 0; top: 0; height: 4px; border-radius: 2px; background: var(--akzent); } :root[data-design=visier] .v-feld s::after { content: ""; position: absolute; right: -2px; top: -4px; width: 4px; height: 12px; border-radius: 2px; background: var(--text); } :root[data-design=visier] .v-feld.leer s { display: none; } :root[data-design=visier] .v-feld.gelb s { background: var(--vorsicht); }
+:root[data-design=visier] .v-feld.gefahrfeld { box-shadow: 0 0 0 8px var(--gefahr); border-radius: 4px; } :root[data-design=visier] .v-feld.gefahrfeld :is(u, s, s::after) { background: var(--auf-gefahr); } :root[data-design=visier] .v-feld.gefahrfeld u { opacity: .85; } :root[data-design=visier] #buehne .v-feld.gefahrfeld :is(p, i) { color: var(--auf-gefahr); font-weight: 600; }
+
+/* Alle anderen Seiten: gerade, feine Linien, Licht statt Kästen */
+:root[data-design=visier] :is(h1, #werkzeug h2, #bereich h2, #emotes h2) { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1.5px solid; border-image: linear-gradient(90deg, var(--akzent), var(--linie) 22%, transparent) 1; color: var(--text); font-size: 27px; line-height: 1.2; font-weight: 300; }
+:root[data-design=visier] #cockpit > header h1 { margin: 0; padding: 0; border: 0; } :root[data-design=visier] #cockpit > header .ort p { font-size: 19px; }
+:root[data-design=visier] ::file-selector-button { min-height: 44px; margin-right: 14px; padding: 0 18px; border: 1.5px solid var(--linie); border-radius: 14px; background: var(--taste); color: var(--text); font: inherit; }
+:root[data-design=visier] :is(#werkzeug, #bereich, #listen, .rezept, .gestein) h3 { color: var(--neben); font-size: 19px; }
+:root[data-design=visier] #cockpit { gap: 22px; } :root[data-design=visier] #werkzeug { gap: 28px; }
+:root[data-design=visier] :is(.balken span, dt, .karten span, .zeilen time, .plan-name small, .schalter small, .eingabe label, .route li, .vorrat, .ortlink small, .melde-ware small, .melde-feld small, .melde-hilfe span, .summe dt) { color: var(--neben); font-size: 17px; }
+:root[data-design=visier] :is(dl div, #auftrag div, .zeilen li) { padding: 9px 0; }
+:root[data-design=visier] .balken i { height: 5px; overflow: visible; border-radius: 3px; } :root[data-design=visier] .balken u { position: relative; border-radius: 3px; background: var(--akzent); } :root[data-design=visier] .balken u::after { content: ""; position: absolute; right: -2px; top: -5px; width: 4px; height: 15px; border-radius: 2px; background: var(--text); } :root[data-design=visier] .balken b { font-size: 21px; } :root[data-design=visier] .balken.knapp u { background: var(--gefahr); }
+:root[data-design=visier] :is(.karten li, .plan-name, .haken, .melde-hilfe) { border: 0; border-left: 3px solid var(--linie); border-radius: 0; background: linear-gradient(90deg, rgb(var(--a-rgb) / .13), rgb(var(--a-rgb) / .04) 60%, transparent); }
+:root[data-design=visier] :is(.plan-name, .haken) { min-height: 64px; align-items: center; } :root[data-design=visier] .plan-name[aria-expanded=true], :root[data-design=visier] .haken:has(:checked) { border-left-color: var(--akzent); } :root[data-design=visier] .haken input { width: 26px; height: 26px; accent-color: var(--akzent); }
+:root[data-design=visier] #emotes button, :root[data-design=visier] :is(.leicht, .wahl button, .schalter) { border: 1.5px solid var(--linie); border-radius: 16px; background: var(--taste); color: var(--text); font-size: 18px; }
+:root[data-design=visier] #emotes button, :root[data-design=visier] :is(.leicht, .wahl button) { min-height: 64px; padding: 8px 18px; }
+:root[data-design=visier] .schalter { min-height: 68px; } :root[data-design=visier] .schalter button { font-size: 18px; } :root[data-design=visier] .schalter button:first-child { padding-right: 4px; } :root[data-design=visier] .schalter .klein { min-width: 58px; padding: 8px 6px; border-color: var(--linie); color: var(--text); } :root[data-design=visier] .schalter .an small { color: var(--akzent); }
+:root[data-design=visier] :is(.leicht, .wahl button)[aria-pressed=true], :root[data-design=visier] .schalter:has(.an) { border-color: var(--akzent); background: linear-gradient(var(--akzent), var(--akzent)) 50% 100% / 64% 5px no-repeat, var(--taste); } :root[data-design=visier] :is(.leicht, .wahl button)[aria-pressed=true] { color: var(--akzent); }
+:root[data-design=visier] :is(.leicht[data-frage], .schalter .frage) { background: var(--gefahr); border-color: var(--gefahr); color: var(--auf-gefahr); } :root[data-design=visier] .schalter .heikel:not(.frage) { color: var(--text); box-shadow: inset 5px 0 var(--gefahr); }
+:root[data-design=visier] #emotes button:is(.gesendet, :active:not(:disabled)), :root[data-design=visier] :is(.schalter button, .leicht):is(.gesendet, :active:not(:disabled)), :root[data-design=visier] .schalter .gesendet small { background: var(--akzent); color: var(--auf); }
+:root[data-design=visier] .gitter { grid-template-columns: repeat(auto-fill, minmax(296px, 1fr)); gap: 12px; } :root[data-design=visier] #emotes div > div { gap: 12px; }
+:root[data-design=visier] :is(input:not([type=checkbox]), select) { min-height: 60px; border: 0; border-bottom: 2px solid var(--neben); border-radius: 10px 10px 0 0; background: rgb(var(--a-rgb) / .09); font-size: 19px; } :root[data-design=visier] select option { background: #000; } :root[data-design=visier] :is(input, select):focus { border-color: var(--akzent); }
+:root[data-design=visier] :is(form button, .startzeile button:not(.leicht), #m-teilen button:not(.leicht), #h-melden .haupt) { min-height: 64px; border-radius: 16px; background: var(--akzent); color: var(--auf); font-size: 19px; font-weight: 600; }
+:root[data-design=visier] .ortlink { min-height: 52px; align-content: center; }
+:root[data-design=visier] :is(.ziel, #m-teilen:not(:empty)) { border: 0; border-top: 3px solid var(--akzent); border-radius: 0; background: linear-gradient(rgb(var(--a-rgb) / .14), transparent 190px); padding: 18px 20px; }
+:root[data-design=visier] .zielweit { font-weight: 300; text-shadow: var(--schein); } :root[data-design=visier] .route li { font-size: 19px; } :root[data-design=visier] .route li.an { color: var(--text); } :root[data-design=visier] .teiltext { border-radius: 0; border-color: var(--linie); }
+:root[data-design=visier] #sc > #live { border: 0; border-bottom: 1.5px solid var(--linie); border-radius: 0; background: #000; } :root[data-design=visier] #sc > #live #live-blick svg { width: 300px; height: 300px; } :root[data-design=visier] #live-text { font-weight: 500; } :root[data-design=visier] #sc > #live.bremsen #live-text { background: var(--gefahr); color: var(--auf-gefahr); }
+:root[data-design=visier] .mit-buehne:not(.mit-ziel) #sc > #live { display: none; }
+:root[data-design=visier] #live.fest { top: -14px; }
+:root[data-design=visier] .rose .rand, :root[data-design=visier] .blickbild .rand { fill: rgb(var(--a-rgb) / .06); stroke: var(--dunkel); } :root[data-design=visier] #n-grad { white-space: nowrap; font-weight: 300; font-size: 92px; text-shadow: 0 0 34px rgb(var(--a-rgb) / .5); } :root[data-design=visier] .rose .klein { font-size: 18px; fill: var(--neben); }
+:root[data-design=visier] .karte .bahn { stroke: var(--dunkel); } :root[data-design=visier] .karte text { font-size: 19px; } :root[data-design=visier] .karte .station text { font-size: 17px; fill: var(--neben); }
+:root[data-design=visier] :is(#n-ziel, #datum) { color: var(--neben); }
+:root[data-design=visier] #start { padding: 0 90px 40px; } :root[data-design=visier] #uhr { font-size: 270px; font-weight: 300; text-shadow: 0 0 50px rgb(var(--a-rgb) / .5); } :root[data-design=visier] #datum { font-size: 28px; }
+:root[data-design=visier] .kachel { max-width: 620px; border: 2px solid var(--akzent); border-radius: 20px; background: linear-gradient(var(--akzent), var(--akzent)) 50% 100% / 70% 6px no-repeat, var(--taste); color: var(--text); } :root[data-design=visier] .k-name { font-size: 32px; font-weight: 400; } :root[data-design=visier] .k-info { color: var(--neben); font-size: 19px; }
+:root[data-design=visier] #hinweis { z-index: 9; bottom: 112px; font-size: 20px; color: #000; } :root[data-design=visier] #warnung { z-index: 9; top: 84px; color: var(--auf-gefahr); font-size: 27px; }
+@media (prefers-reduced-motion: reduce) { :root[data-design=visier] * { animation: none !important; } }

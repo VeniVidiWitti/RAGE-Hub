@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R.A.G.E. Hub</title>
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="design-visier.css">
+<link rel="stylesheet" href="design-legendaer.css">
+<link rel="stylesheet" href="design-reaktor.css">
+<link rel="stylesheet" href="design-werft.css">
+</head>
+<body>
+<nav aria-label="Bereiche">
+  <a href="#start" class="logo" aria-label="Startseite"></a>
+  <a href="#sc" id="nav-sc">Star Citizen</a>
+  <span id="kopf-ort"></span>
+  <span id="test" hidden>Testdaten</span>
+  <button id="ziel-ende" type="button" hidden>Ziel beenden</button>
+  <button id="sperre" type="button" aria-pressed="false">Tasten sperren</button>
+  <span id="verbindung" role="status"></span>
+</nav>
+
+<div id="haupt" role="navigation" aria-label="Hauptbereiche"></div>
+
+<main id="start">
+  <time id="uhr"></time>
+  <p id="datum"></p>
+  <a href="#sc" class="kachel">
+    <span class="k-name">Star Citizen</span>
+    <span class="k-info" id="kachel-info"></span>
+  </a>
+</main>
+
+<main id="sc" hidden>
+  <div id="reiter" role="tablist" aria-label="Star Citizen"></div>
+  <section id="buehne" hidden></section>
+  <div id="live" hidden><div id="live-blick" class="blick" hidden></div><p id="live-text"></p><button id="live-kennsatz" type="button" hidden>Kennsatz eingeben</button></div>
+  <div id="werkzeug" hidden></div>
+  <section id="einrichten" hidden>
+    <h1 id="e-titel"></h1>
+    <p id="e-text"></p>
+    <ol id="e-schritte">
+      <li>Im Spiel <b>Optionen</b> öffnen, Reiter <b>Comms, FOIP, VR &amp; Head Tracking</b>, ganz nach unten.</li>
+      <li><b>Game Telemetry</b> auf Ja stellen. Für die Tasten auch <b>Game Telemetry Actions</b>, für Bildrate und Server <b>Game Telemetry Debug Info</b>.</li>
+      <li>Auf <b>Game Telemetry Passphrase</b> klicken. Das kopiert den Kennsatz, füge ihn hier ein.</li>
+    </ol>
+    <form id="e-form">
+      <label for="kennsatz">Kennsatz aus dem Spiel</label>
+      <div class="reihe"><input id="kennsatz" type="password" autocomplete="off" maxlength="128" required><button>Verbinden</button></div>
+      <p class="leise">Du gibst ihn nur einmal ein. Er wird verschlüsselt auf dem PC gespeichert. Löschen kannst du ihn unter „Optionen“.</p>
+    </form>
+    <p id="e-haftung" class="leise">R.A.G.E. Hub ist noch in der Entwicklung und kann Fehler enthalten. Du nutzt es auf eigene Verantwortung. Die Entwickler haften nicht für Schäden und Folgeschäden, etwa Datenverlust, Verluste im Spiel oder Maßnahmen gegen dein Spielkonto, soweit das Gesetz das zulässt.</p>
+  </section>
+
+  <div id="cockpit" hidden>
+    <header>
+      <div><h1 id="schiff"></h1><p id="sitz" class="leise"></p></div>
+      <div class="ort"><p id="ort"></p><p id="recht" class="leise"></p></div>
+    </header>
+
+    <section id="flug" data-tab="cockpit">
+      <div class="schild">
+        <svg viewBox="0 0 220 220" role="img" aria-labelledby="schild-text">
+          <title id="schild-text">Schilde</title>
+          <g id="boegen" fill="none" stroke-width="12" stroke-linecap="round"></g>
+          <g id="rumpf"><g id="holo"></g></g>
+        </svg>
+        <p><span class="leise">Hülle</span> <b id="huelle"></b></p>
+      </div>
+      <div class="tempo"><b id="tempo"></b><span class="leise">m/s</span><p id="modus"></p></div>
+      <dl id="werte"></dl>
+      <div id="tanks"></div>
+    </section>
+    <p id="ohne-schiff" hidden>Du steuerst gerade kein Schiff. Schiffswerte erscheinen, sobald du im Pilotensitz sitzt.</p>
+
+    <section id="tasten" data-tab="cockpit" aria-label="Schiff steuern"></section>
+    <p id="tasten-hinweis" class="leise" hidden></p>
+
+    <p id="quantum" hidden></p>
+    <section id="figur" data-tab="cockpit">
+      <div id="vital"></div>
+      <div id="auftrag"></div>
+    </section>
+
+    <section id="emotes" aria-label="Emotes" hidden></section>
+    <section id="bereich" hidden><div id="schalter"></div><div id="listen"></div></section>
+  </div>
+</main>
+<div id="warnung" role="alert" hidden></div>
+<div id="hinweis" role="alert" hidden></div>
+<script src="quelle.js"></script>
+<script src="aktionen.js"></script>
+<script src="app.js"></script>
+<script src="bergbau.js"></script>
+<script src="rezepte.js"></script>
+<script src="karte.js"></script>
+<script src="standort.js"></script>
+<script src="kompass.js"></script>
+<script src="live.js"></script>
+<script src="freunde.js"></script>
+<script src="melden.js"></script>
+<script src="bergung.js"></script>
+<script src="hangar.js"></script>
+<script src="konfiguration.js"></script>
+<script src="logbuch.js"></script>
+<script src="reserven.js"></script>
+<script src="bordwerte.js"></script>
+<script src="anzeige.js"></script>
+<script src="teilen.js"></script>
+<script src="design.js"></script>
+<script src="design-visier.js"></script>
+<script src="design-legendaer.js"></script>
+<script src="design-reaktor.js"></script>
+<script src="design-werft.js"></script>
+<script src="werkzeuge.js"></script>
+</body>
+</html>
