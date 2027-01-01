@@ -32,7 +32,9 @@ function leseCode(t, systeme, jetzt = Date.now()) {
 }
 // Zahlen mit Schrägstrich statt x: y: z:, sonst hielte das Mithören den Text für den eigenen Standort
 const punktZeile = p => `Koordinaten aus /showlocation in Metern: ${[p.x, p.y, p.z].map(n => (n * 1e6).toFixed(0)).join(' / ')}`;
-if (typeof module !== 'undefined') module.exports = { merkerCode, leseCode, punktZeile };
+// Feste Stelle auf dem Himmelskörper, dieselben Kilometer wie in r_DisplayInfo 2. Sie dreht sich mit und bleibt deshalb gültig
+const festZeile = p => p.boden && p.fest ? `Feste Stelle auf ${p.koerper}, wie in r_DisplayInfo 2: ${[p.fest.x, p.fest.y, p.fest.z].map(n => (n * 1000).toFixed(3).replace('.', ',')).join(' / ')} km` : '';
+if (typeof module !== 'undefined') module.exports = { merkerCode, leseCode, punktZeile, festZeile };
 
 let teilId = '', teilNotiz = false, freundId = '';
 const kartenSysteme = () => [...new Set(sternkarte?.orte.map(o => o.sys) || [])];
@@ -43,7 +45,7 @@ function naherPosten(p) {
   return n ? n.weit < 0.0005 ? `Direkt bei ${n.name}` : `Von ${n.name} aus ${meter(n.weit)} Richtung ${HIMMEL[Math.round(n.kurs / 45) % 8]} (Kurs ${Math.round(n.kurs) % 360}°)` : '';
 }
 function merkerText(e, mitNotiz) {
-  const p = e.pos; return [`${e.name} (${e.art})`, 'Star Citizen, ' + (e.ort || p?.sys || 'Ort unbekannt'), p && (e.ort?.includes(p.sys) ? '' : p.sys + ': ') + punktText(p), p && naherPosten(p), p && punktZeile(p), p?.boden && p.t > 0 && `Gemessen am ${new Date(p.t).toLocaleString('de-DE')} Uhr. Der Himmelskörper dreht sich, die Zahlen gelten nur für diesen Augenblick.`, p?.pm && `Auf etwa ${meter(p.pm)} genau`, mitNotiz && e.notiz].filter(Boolean).join('\n');
+  const p = e.pos; return [`${e.name} (${e.art})`, 'Star Citizen, ' + (e.ort || p?.sys || 'Ort unbekannt'), p && (e.ort?.includes(p.sys) ? '' : p.sys + ': ') + punktText(p), p && naherPosten(p), p && festZeile(p), p && punktZeile(p), p?.boden && p.t > 0 && `Gemessen am ${new Date(p.t).toLocaleString('de-DE')} Uhr. Der Himmelskörper dreht sich, die Zahlen aus /showlocation gelten nur für diesen Augenblick.`, p?.pm && `Auf etwa ${meter(p.pm)} genau`, mitNotiz && e.notiz].filter(Boolean).join('\n');
 }
 // Mit Discord geht der Merker sofort hinaus, sonst erscheinen Code und Text zum Kopieren
 function teileMerker(id) { const e = eigenes.merker.find(x => x.id === id); if (discordDa && e && teilId !== id) inDiscord(e); else zeigeCode(id); }

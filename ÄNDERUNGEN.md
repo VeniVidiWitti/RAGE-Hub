@@ -12,6 +12,9 @@
 - Marker am Ziel in der Landschaft, mit eingeschaltetem Live-Pfeil
 - Merken per Taste mit Kommentar, Merker-Liste direkt im Spiel
 - Merker auf Knopfdruck in den eigenen Discord-Kanal stellen
+- Merker aus dem Discord-Kanal als Liste sehen, ansteuern und übernehmen
+- Webhook-Adresse und Bot-Schlüssel mit einem Tipp aus der Zwischenablage übernehmen
+- Geteilte Merker am Boden nennen auch die feste Stelle auf dem Planeten, die trotz Drehung gültig bleibt
 - Handel und Bergung: alle Einzelheiten zu jeder Fahrt und jedem Käufer, Vorrat und Einzelpreis
 
 **Besser**

@@ -10,9 +10,19 @@ const ANTWORT = { 1: 'ok', 2: 'Diese Aktion kennt das Spiel nicht', 3: 'Geht in 
 const ORDNER = path.join(__dirname, '..', 'oberflaeche');
 const TYP = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
 
-function starte({ port = 8795, spiel = 'http://127.0.0.1:2942', test = false, kennsatz = '', kennsatzDatei = null, ordner = null, eigenesDatei = null, flugDatei = null, tabellenOrdner = null, ueberlagerer = null, discordDatei = null, discordSende = DC.sende, handelOrdner = HANDEL, schiffOrdner = SCHIFFE, preisQuelle = undefined, abgleich = 0, uexZiel = undefined, ablage = zwischenablage, lauscher = lausche, teilen = teilablage, schauer = schaue } = {}) {
+function starte({ port = 8795, spiel = 'http://127.0.0.1:2942', test = false, kennsatz = '', kennsatzDatei = null, ordner = null, eigenesDatei = null, flugDatei = null, tabellenOrdner = null, ueberlagerer = null, discordDatei = null, discordSende = DC.sende, botDatei = null, discordApi = undefined, handelOrdner = HANDEL, schiffOrdner = SCHIFFE, preisQuelle = undefined, abgleich = 0, uexZiel = undefined, ablage = zwischenablage, lauscher = lausche, teilen = teilablage, schauer = schaue } = {}) {
   const flugbuch = new Flugbuch(flugDatei), protokoll = new Protokoll(ordner), eigenes = new Eigenes(eigenesDatei);
   let plaene = null, gruben = null, kochbuch = null, sterne = null, markt = null, preisZeit = 0, teilZeit = 0, halle = null, meldeLaeuft = false, standortLaeuft = false, hoerStopp = null, hoerUhr = null, hoertBis = 0;
+  // Lesen aus dem Kanal: der Bot-Schlüssel liegt verschlüsselt wie der Webhook und wird nie angezeigt
+  const botTresor = new Tresor(botDatei); let botWort = '', kanalDa = null, kanalStand = null, kanalZeit = 0, kanalHolt = null;
+  const vergissKanal = () => { kanalDa = kanalStand = null; kanalZeit = 0; };
+  async function ausKanal(alles) {
+    dcAdresse ||= await dcTresor.hole(); if (!DC.gueltig(dcAdresse)) return { fehler: 'Verbinde zuerst unter Optionen den Webhook, er nennt den Kanal' };
+    botWort ||= await botTresor.hole(); if (!DC.botGueltig(botWort)) return { fehler: 'Trag unter Optionen einen Bot ein' };
+    const wort = botWort, adresse = dcAdresse; if (kanalDa?.adresse !== adresse) { vergissKanal(); kanalDa = { ...await DC.kanalVon(adresse, discordApi), adresse }; } const k = kanalDa;
+    try { if (!kanalStand || Date.now() - kanalZeit > 5000) { const neu = await DC.lies(wort, k.kanal, alles ? null : kanalStand, discordApi); if (k !== kanalDa || wort !== botWort) return { fehler: 'Die Verbindung wurde gerade geändert' }; kanalStand = neu; kanalZeit = Date.now(); } return DC.merkerAus(kanalStand); }
+    catch (e) { return { fehler: e.message, ...(e.art === 'recht' ? { einladung: DC.einladung(wort, k.server) } : {}) }; }
+  }
   const dcTresor = new Tresor(discordDatei); let dcAdresse = '', dcLaeuft = false, dcZuletzt = { code: '', zeit: 0 };   // Webhook-Adresse, wird nie angezeigt
   const zugang = { token: '', schluessel: '' };   // nur im Arbeitsspeicher, wird nie gespeichert oder angezeigt
   const halleDa = () => { if (!halle) { halle = werft(schiffOrdner); Object.assign(halle, angebote(halle.teile, schiffOrdner)); } return halle; };
@@ -149,9 +159,22 @@ function starte({ port = 8795, spiel = 'http://127.0.0.1:2942', test = false, ke
         meldeLaeuft = true; try { return json(200, await uex.sende(uex.baue(o, marktDa()), zugang, uexZiel)); } catch (e) { return json(200, { fehler: e.message }); } finally { meldeLaeuft = false; }
       }
       if (pfad === '/discord/zugang') {
-        if (o.weg === true) { dcTresor.vergiss(); dcAdresse = ''; return json(200, { ok: true }); }
+        if (o.weg === true) { dcTresor.vergiss(); dcAdresse = ''; vergissKanal(); return json(200, { ok: true }); }
+        if (o.holen === true) {   // Adresse aus der Zwischenablage am PC, sie geht nie an die Oberfläche
+          try { o.adresse = String(await teilen.holeWebhook() || '').trim(); } catch { return json(200, { fehler: 'Die Zwischenablage am PC ist gerade nicht erreichbar' }); }
+          if (!DC.gueltig(o.adresse)) return json(200, { fehler: 'In der Zwischenablage am PC liegt keine Webhook-Adresse. Klicke in Discord zuerst auf „WebHook-URL kopieren“' });
+        }
         if (!DC.gueltig(o.adresse)) return json(200, { fehler: 'Das ist keine Webhook-Adresse von Discord' });
         try { await dcTresor.lege(o.adresse); } catch { return json(200, { fehler: 'Windows konnte die Adresse nicht verschlüsseln, sie ist nicht gespeichert' }); } dcAdresse = o.adresse; return json(200, { ok: true });
+      }
+      if (pfad === '/discord/bot') {
+        if (o.weg === true) { botTresor.vergiss(); botWort = ''; vergissKanal(); return json(200, { ok: true }); }
+        if (o.holen === true) { try { o.schluessel = String(await teilen.holeBot() || '').trim(); } catch { return json(200, { fehler: 'Die Zwischenablage am PC ist gerade nicht erreichbar' }); } if (!DC.botGueltig(o.schluessel)) return json(200, { fehler: 'In der Zwischenablage am PC liegt kein Bot-Schlüssel' }); }
+        if (!DC.botGueltig(o.schluessel)) return json(200, { fehler: 'Das ist kein Bot-Schlüssel von Discord' });
+        try { await botTresor.lege(o.schluessel); } catch { return json(200, { fehler: 'Windows konnte den Schlüssel nicht verschlüsseln, er ist nicht gespeichert' }); } botWort = o.schluessel; vergissKanal(); return json(200, { ok: true });
+      }
+      if (pfad === '/discord/merker') {   // liest nur, schreibt nie in den Kanal
+        kanalHolt ||= ausKanal(o.alles === true).catch(e => ({ fehler: e.message.replace('den Kennsatz', 'die Discord-Verbindung') })).finally(() => { kanalHolt = null; }); return json(200, await kanalHolt);
       }
       if (pfad === '/discord/teilen') {   // nur auf Knopfdruck, ein Merker je Druck
         if (dcLaeuft) return json(200, { fehler: 'Es wird gerade noch geteilt' }); if (o.code && o.code === dcZuletzt.code && Date.now() - dcZuletzt.zeit < 10000) return json(200, { fehler: 'Den hast du gerade eben geteilt' }); dcLaeuft = true;
@@ -211,7 +234,7 @@ function starte({ port = 8795, spiel = 'http://127.0.0.1:2942', test = false, ke
     }
     if (pfad === '/rezepte') { kochbuch ??= rezepte(); return json(200, kochbuch); }
     if (pfad === '/logbuch') return logbuch.lies().then(l => json(200, l), () => json(200, { sitzungen: [], fehler: 'Die Protokolle ließen sich nicht lesen' }));
-    if (pfad === '/discord/stand') return json(200, { da: !!dcAdresse || dcTresor.da });
+    if (pfad === '/discord/stand') return json(200, { da: !!dcAdresse || dcTresor.da, bot: !!botWort || botTresor.da });
     if (pfad === '/flugbuch') return json(200, { tage: flugbuch.tage });
     if (pfad === '/bauplaene') { plaene ??= bauplaene(ordner); return json(200, plaene); }
     const datei = path.join(ORDNER, pfad === '/' ? 'index.html' : path.basename(pfad)), typ = TYP[path.extname(datei)];
@@ -235,8 +258,8 @@ if (require.main === module) (async () => {
       if (a.ok) await new Promise(r => setTimeout(r, 600));
     } catch { /* es lief keines */ }
     let ordner = finde();
-    if (test) { const spiel = require('./testspiel'); ordner = spiel.testordner(); await spiel.starte(2945, 'testspiel'); await spiel.uex(2946); }
-    const s = await starte(test ? { port: 8796, test, discordSende: async (a, w) => { console.log('Discord (nur Test):', JSON.stringify(DC.baue(w))); return { ok: true }; }, tabellenOrdner: path.join(ordner, 'Logbuch-Tabellen'), spiel: 'http://127.0.0.1:2945', kennsatz: 'testspiel', ordner, uexZiel: 'http://127.0.0.1:2946/', ablage: require('./testspiel').ablage, lauscher: require('./testspiel').lauscher, teilen: require('./testspiel').teilen, schauer: require('./testspiel').schauer } : { ordner, abgleich: 30000, ueberlagerer: A.ueberlagere, discordDatei: path.join(__dirname, '..', 'daten', 'discord.geheim'), flugDatei: path.join(__dirname, '..', 'daten', 'flugbuch.json'), tabellenOrdner: path.join(__dirname, '..', 'Logbuch-Tabellen'), eigenesDatei: path.join(__dirname, '..', 'daten', 'eigenes.json'), kennsatzDatei: path.join(__dirname, '..', 'daten', 'kennsatz.geheim') });
+    if (test) { const spiel = require('./testspiel'); ordner = spiel.testordner(); await spiel.starte(2945, 'testspiel'); await spiel.uex(2946); await spiel.kanal(2947); }
+    const s = await starte(test ? { port: 8796, test, discordApi: 'http://127.0.0.1:2947', discordSende: async (a, w) => { console.log('Discord (nur Test):', JSON.stringify(DC.baue(w))); return { ok: true }; }, tabellenOrdner: path.join(ordner, 'Logbuch-Tabellen'), spiel: 'http://127.0.0.1:2945', kennsatz: 'testspiel', ordner, uexZiel: 'http://127.0.0.1:2946/', ablage: require('./testspiel').ablage, lauscher: require('./testspiel').lauscher, teilen: require('./testspiel').teilen, schauer: require('./testspiel').schauer } : { ordner, abgleich: 30000, ueberlagerer: A.ueberlagere, discordDatei: path.join(__dirname, '..', 'daten', 'discord.geheim'), botDatei: path.join(__dirname, '..', 'daten', 'discord-bot.geheim'), flugDatei: path.join(__dirname, '..', 'daten', 'flugbuch.json'), tabellenOrdner: path.join(__dirname, '..', 'Logbuch-Tabellen'), eigenesDatei: path.join(__dirname, '..', 'daten', 'eigenes.json'), kennsatzDatei: path.join(__dirname, '..', 'daten', 'kennsatz.geheim') });
     console.log(`R.A.G.E. Hub${test ? ' (Testdaten)' : ''}: http://127.0.0.1:${s.port}   Beenden mit Strg+C`);
     if (!test) require('./tablet').verbinde({ port });
   } catch (e) { console.log(e.code === 'EADDRINUSE' ? 'Es läuft noch ein altes R.A.G.E. Hub. Bitte dessen schwarzes Fenster schließen und neu starten.' : e.message); process.exit(1); }

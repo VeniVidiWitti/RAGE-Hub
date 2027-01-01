@@ -123,8 +123,17 @@ function lauscher(neu) {
     const b = Math.min(i - 1, 5) * 0.002, w = -Math.PI / 2 + 2 * Math.PI * (t - null0) / (2.48 * 3600000); neu({ x: H.x * 1000 + R * Math.cos(b) * Math.cos(w), y: R * Math.cos(b) * Math.sin(w), z: R * Math.sin(b), t }); }, 2500);
   return () => clearInterval(uhr);
 }
-let geteilt = ''; const teilen = { setze: async t => { geteilt = t; }, hole: async () => geteilt };
+let geteilt = ''; const teilen = { setze: async t => { geteilt = t; }, hole: async () => geteilt, holeWebhook: async () => 'https://discord.com/api/webhooks/' + '1'.repeat(18) + '/' + 'a'.repeat(68), holeBot: async () => TESTBOT };
+const TESTBOT = Buffer.from('123456789012345678').toString('base64url') + '.abcdef.' + 'b'.repeat(38);
+// Spielt Discord nach: ein Webhook, ein Kanal mit drei Merkern und etwas Gerede
+function kanal(port) {
+  const { merkerCode } = require('../oberflaeche/freunde.js'), t = Date.now(), p = (x, y, z, mehr) => ({ sys: 'Stanton', x, y, z, t: t - 3600000, genau: true, ...mehr });
+  const c = [merkerCode({ name: 'Erzfeld Nord', art: 'Erz', notiz: 'Quantanium, zwei Felsen', ort: 'Stanton, Hurston', pos: p(12849.9, -0.9, 0.6) }, true), merkerCode({ name: 'Altes Wrack', art: 'Wrack', notiz: '', ort: 'Stanton, Hurston', pos: p(12851.457, 0.1, 0.02) }, true), merkerCode({ name: 'Treffpunkt ohne Koordinaten', art: 'Ort', notiz: 'hier sammeln', ort: 'Stanton, Everus Harbor' }, true)];
+  const n = [['Testpilot', 'Wer kommt mit?'], ['Gruppen-Webhook', '', c[0]], ['Testpilotin', 'Schaut mal ' + c[1]], ['Gruppen-Webhook', '', c[2]], ['Testpilot', 'Kaputter Code COS1-0000000abcdefghijkl']].map(([von, content, im], i) => ({ id: String(200000000000000000n - BigInt(i)), type: 0, timestamp: new Date(t - i * 5400000).toISOString(), author: { username: von }, content, attachments: [], embeds: im ? [{ title: 'Merker', description: 'Code:\n' + im }] : [] }));
+  const s = require('http').createServer((q, a) => { const w = q.url.startsWith('/webhooks/'), ok = w || q.headers.authorization === 'Bot ' + TESTBOT; a.writeHead(ok ? 200 : 401, { 'content-type': 'application/json' }); a.end(JSON.stringify(!ok ? {} : w ? { channel_id: '300000000000000000', guild_id: '400000000000000000' } : n)); });
+  return new Promise(r => s.listen(port, '127.0.0.1', () => r(s)));
+}
 // Spielt die Anzeige nach: steht bei Everus Harbor und dreht sich langsam
 function schauer(neu) { let i = 0; const uhr = setInterval(() => { i++; neu({ dir: [Math.round(10 * Math.sin(i / 20)), 5, wenden(i)], p: { x: 12849949350.6875 + i * 200, y: -903464.4375, z: 501489.0625 }, t: Date.now() }); }, 200); return () => clearInterval(uhr); }
 const wenden = i => (i * 2 + 180) % 360 - 180;
-module.exports = { schauer, teilen, starte, testordner, testprotokoll, uex, testbild, ablage, lauscher };
+module.exports = { kanal, schauer, teilen, starte, testordner, testprotokoll, uex, testbild, ablage, lauscher };

@@ -34,6 +34,8 @@ const Quelle = {
   blick(an) { return this.sende('/blick', { an }); },
   discordStand() { return this.hole('/discord/stand', { da: false }); },
   discordZugang(o) { return this.sende('/discord/zugang', o); },
+  discordBot(o) { return this.sende('/discord/bot', o); },
+  discordMerker(o) { return this.sende('/discord/merker', o); },
   discordTeilen(o) { return this.sende('/discord/teilen', o); },
   teilen(o) { return this.sende('/teilen', o); },
   neuePreise() { return this.sende('/preise-laden', {}); },

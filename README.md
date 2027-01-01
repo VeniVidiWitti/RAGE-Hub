@@ -19,6 +19,7 @@ Inoffizielles Cockpit für Star Citizen auf einem Android-Tablet, Handy oder im 
 - **Logbuch und Flugbuch:** Spielzeit, Aufträge, Käufe, Flugzeit, Strecke und Verbrauch je Schiff, auch als Tabelle für Excel
 - **Anzeige im Spiel:** Kompass, Ziel, Quantenflug und Reserven über Star Citizen, ab Werk aus
 - **Merker teilen:** als Code, als Text oder auf Knopfdruck in deinen eigenen Discord-Kanal
+- **Merker aus Discord:** alle Merker aus eurem Kanal als Liste, mit einem Tipp ansteuern oder übernehmen
 - Vier Designs, vier Farben, Größe von 50 bis 150 %
 
 Was neu ist, steht in [ÄNDERUNGEN.md](ÄNDERUNGEN.md).
@@ -98,13 +99,33 @@ Die Anzeige ist ein eigenes, durchsichtiges Fenster über Star Citizen. Sie ist 
 - **Technik:** Star Citizen muss randlos im Vollbild laufen.
 - **Stand:** Der Marker in der Landschaft ist neu und im Flug noch nicht ausgiebig getestet.
 
+## Merker über Discord austauschen
+
+Beides ist freiwillig und wird unter „Mehr > Optionen“ eingerichtet. Adresse und Schlüssel übernimmt R.A.G.E. Hub auf Knopfdruck aus der Zwischenablage am PC.
+
+- **Teilen** braucht die Webhook-Adresse des Kanals. In Discord: Kanal bearbeiten > Integrationen > WebHooks.
+- **Lesen** braucht zusätzlich den Schlüssel eines Discord-Bots, denn ein Webhook kann nur schreiben. Gelesen wird der Kanal, in den der Webhook schreibt.
+
+**Du gehörst zu einer Gruppe?** Dann frag dort nach Webhook-Adresse und Bot-Schlüssel. In diesem Projekt stehen keine.
+
+**Einen Bot selbst anlegen:**
+
+1. Im [Discord-Entwicklerportal](https://discord.com/developers/applications) eine App erstellen.
+2. Unter „Bot“ den Schalter „Message Content Intent“ einschalten und speichern.
+3. „Token zurücksetzen“, kopieren und in den Optionen übernehmen.
+4. Auf der Seite Merker über den Link „Bot einladen“ auf den Server holen. Dafür braucht man dort das Recht „Server verwalten“.
+5. Ist der Kanal privat, den Bot dort unter „Berechtigungen“ hinzufügen, mit „Kanal ansehen“ und „Nachrichtenverlauf anzeigen“.
+
+Webhook-Adresse und Bot-Schlüssel sind geheim wie Kennwörter. Mit dem Schlüssel lässt sich alles lesen, was der Bot auf dem Server sehen darf. Gib ihn nur Leuten, denen du vertraust, und lass den Bot nur in den einen Kanal. Ist er in falsche Hände geraten, setz ihn im Entwicklerportal zurück.
+
 ## Deine Daten
 
 - Der Server läuft nur auf deinem PC und ist aus dem Netzwerk nicht erreichbar.
 - Eigene Einträge liegen im Ordner `daten`. Der Kennsatz wird dort von Windows verschlüsselt gespeichert. Gib diesen Ordner nie weiter, `.gitignore` hält ihn aus Git heraus.
 - Spieldaten aus der Schnittstelle verlassen deinen PC und das angesteckte Gerät nur, wenn du selbst etwas teilst.
 - Ins Internet geht R.A.G.E. Hub beim Laden der Spieldaten und wenn du selbst Preise an UEX meldest oder einen Merker in Discord teilst. Solange eine Seite offen ist, gleicht es außerdem die Preise ab: Waren stündlich, Schiffsteile alle sechs Stunden. Eigene Daten werden dabei nicht mitgeschickt.
-- Die Webhook-Adresse für Discord gibst du selbst ein. Sie wird wie der Kennsatz verschlüsselt gespeichert und nie angezeigt.
+- Mit eingetragenem Bot holt R.A.G.E. Hub die Nachrichten des einen Kanals, jede Minute, solange die Seite Merker offen ist. Es behält nur die Merker mit Absendername und Uhrzeit und schreibt dabei nichts in den Kanal.
+- Webhook-Adresse und Bot-Schlüssel für Discord gibst du selbst ein. Sie werden wie der Kennsatz verschlüsselt gespeichert und nie angezeigt.
 - Logbuch und Flugbuch bleiben auf deinem PC. Tabellen landen im Ordner `Logbuch-Tabellen`, auch den hält `.gitignore` aus Git heraus.
 - Jede Aktion im Spiel löst du selbst mit einem Tastendruck aus. Es gibt keine Automatik und keine Makros.
 

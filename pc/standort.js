@@ -24,8 +24,14 @@ function lausche(neu, ende = () => {}) {
   p.on('error', ende); p.on('exit', ende); const weg = () => p.kill(); process.once('exit', weg); p.once('exit', () => process.off('exit', weg)); return weg;
 }
 // Merker teilen: legt Text auf Knopfdruck in die Zwischenablage, holt daraus nur einen Code von R.A.G.E. Hub. Der Text geht als Umgebungswert hinein, nie als Befehl
+const WEBHOOK = 'https://((ptb|canary)\\.)?discord(app)?\\.com/api/webhooks/[0-9]{15,25}/[A-Za-z0-9_-]{40,100}(?![A-Za-z0-9_/?-])';
+const BOTWORT = '(?<![A-Za-z0-9_.-])[A-Za-z0-9_-]{20,40}\\.[A-Za-z0-9_-]{5,10}\\.[A-Za-z0-9_-]{25,60}(?![A-Za-z0-9_.-])';
 const teilablage = {
   setze: t => new Promise((ok, nein) => execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', '$ErrorActionPreference="Stop"; Set-Clipboard -Value $env:COS_TEXT'], { windowsHide: true, timeout: 8000, env: { ...process.env, COS_TEXT: t } }, e => e ? nein(new Error('Zwischenablage')) : ok())),
   hole: () => new Promise((ok, nein) => execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', "$t = Get-Clipboard -Raw; if ($t -cmatch '(COS1|PNAV)-[A-Za-z0-9_-]{8,3500}') { [Console]::Out.Write($matches[0]) }"], { windowsHide: true, timeout: 8000, maxBuffer: 20000 }, (e, t) => e ? nein(new Error('Zwischenablage')) : ok(t))),
+  // Nur auf Knopfdruck: gibt allein eine Webhook-Adresse oder einen Bot-Schlüssel von Discord heraus, nie den übrigen Inhalt
+  holeBot: () => ausAblage(BOTWORT),
+  holeWebhook: () => ausAblage(WEBHOOK),
 };
-module.exports = { teilablage, liesStandort, zwischenablage, lausche };
+const ausAblage = muster => new Promise((ok, nein) => execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', "$t = Get-Clipboard -Raw; if ($t -cmatch '" + muster + "') { [Console]::Out.Write($matches[0]) }"], { windowsHide: true, timeout: 8000, maxBuffer: 20000 }, (e, t) => e ? nein(new Error('Zwischenablage')) : ok(t)));
+module.exports = { WEBHOOK, BOTWORT, teilablage, liesStandort, zwischenablage, lausche };

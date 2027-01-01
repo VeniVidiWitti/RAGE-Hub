@@ -240,3 +240,6 @@ select { font: inherit; background: var(--flaeche); border: 1px solid var(--leis
 #notizfeld textarea { font: inherit; font-size: 1.2rem; padding: 12px; background: var(--grund, #000); color: var(--text); border: 1px solid var(--akzent); resize: none; }
 #notizfeld .startzeile { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 #notizfeld#notizfeld button.leicht { background: none; color: var(--text); border: 1px solid var(--akzent); box-shadow: none; }
+#dc-ablage { margin: 14px 0; } #dc-ablage button { width: auto; min-height: 52px; padding: 0 22px; }
+#m-kanal { margin: 22px 0; padding: 14px 18px; border: 1px solid var(--linie); border-radius: 12px; } .kanalkopf { display: flex; justify-content: space-between; align-items: center; gap: 16px; } .kanalkopf h2 { flex: 1; } #m-kanal .karten { max-height: 560px; overflow-y: auto; margin: 10px 0 0; padding: 0; list-style: none; } #m-kanal a { color: var(--akzent); }
+#dc-bot li { margin: 4px 0; } #dc-bot .startzeile { margin: 14px 0; } #dc-bot form button { width: auto; min-height: 52px; padding: 0 22px; }
